@@ -1,0 +1,68 @@
+.header
+  position fixed
+  left 0
+  right 0
+  display flex
+  justify-content space-between
+  align-items center
+  padding 0 32px
+  height 80px
+  color #fff
+  background-color rgba(48, 48, 48, .6)
+  z-index 2021
+  &-title
+    position relative
+    cursor pointer
+    letter-spacing 2px
+    span:nth-child(1), span:nth-child(2)
+      height 50px
+      font-size 34px
+      font-weight 300
+      font-family Josefin Sans, sans-serif
+    span:nth-child(3)
+      position absolute
+      font-size 12px
+      font-family MicrosoftYaqiHeiLight
+      top 5px
+      right -50px
+    &:hover
+      span
+        transition .5s
+        text-shadow 0 0 10px #fff, 0 0 20px #fff, 0 0 40px #fff, 0 0 80px #fff, 0 0 120px #fff, 0 0 160px #fff
+      span:nth-child(1)
+        margin-left -5px
+      span:nth-child(2):before
+        content "-"
+      span:nth-child(3)
+        right -60px
+        font-weight 700
+        &:before
+          content "'"
+
+  &-content
+    display flex
+    .link
+      span
+        padding 0 10px
+        line-height 40px
+        cursor pointer
+        &:hover
+          color #3eaf7c
+
+    .search
+      width 204px
+      height 40px
+      background-color #494b4d
+      margin-left 20px
+      display flex
+      border-radius 2px
+      &:hover
+        box-shadow 0 0 5px #3eaf7c
+        transition all .5s
+      &-icon
+        width 32px
+        display flex
+        justify-content center
+        align-items center
+        img
+          width 15px

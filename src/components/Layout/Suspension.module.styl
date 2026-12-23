@@ -1,0 +1,50 @@
+.suspension
+  width 200px
+  height 200px
+  position fixed
+  top 70%
+  right 3%
+  display flex
+  justify-content center
+  align-items center
+  img
+    width 25px
+    height 25px
+  .toggle
+    position absolute
+    width 60px
+    height 60px
+    background linear-gradient(45deg, #159957, #155799)
+    display flex
+    justify-content center
+    align-items center
+    z-index 10000
+    border-radius 50%
+    cursor pointer
+    box-shadow 0 0 4px rgba(0, 0, 0, .15)
+    transition transform 1.25s
+  .list-item
+    position absolute
+    left 0
+    transform-origin 100px
+    transition .5s
+    transition-delay calc(.1s * var(--i))
+    transform rotate(0deg) translateX(80px)
+    a
+      display flex
+      justify-content center
+      align-items center
+      width 40px
+      height 40px
+      background linear-gradient(45deg, #159957, #155799)
+      border-radius 50%
+      transform rotate(calc(360deg / -8 * var(--i)))
+      box-shadow 0 3px 4px rgba(0, 0, 0, .15)
+      transition .5s
+      &:hover
+        transform scale(1.5)
+  &.is-active
+    .toggle
+      transform rotate(315deg)
+    .list-item
+      transform rotate(calc(360deg / 8 * var(--i)))
