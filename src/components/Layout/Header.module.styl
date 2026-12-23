@@ -14,12 +14,12 @@
     position relative
     cursor pointer
     letter-spacing 2px
-    span:nth-child(1), span:nth-child(2)
+    span:nth-child(1)
       height 50px
       font-size 34px
       font-weight 300
       font-family Josefin Sans, sans-serif
-    span:nth-child(3)
+    span:nth-child(2)
       position absolute
       font-size 12px
       font-family MicrosoftYaqiHeiLight
@@ -31,13 +31,9 @@
         text-shadow 0 0 10px #fff, 0 0 20px #fff, 0 0 40px #fff, 0 0 80px #fff, 0 0 120px #fff, 0 0 160px #fff
       span:nth-child(1)
         margin-left -5px
-      span:nth-child(2):before
-        content "-"
-      span:nth-child(3)
+      span:nth-child(2)
         right -60px
         font-weight 700
-        &:before
-          content "'"
 
   &-content
     display flex

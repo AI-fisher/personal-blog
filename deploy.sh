@@ -17,6 +17,6 @@ git add -A
 git commit -m 'deploy'
 
 # 注意：与原项目 self-blog-web 推送到同一个仓库，会强制覆盖线上内容
-git push -f git@github.com:AI-fisher/AI-fisher.github.io.git master
+git push -f git@github.com:Rico/Rico.github.io.git master
 
 cd -

@@ -5,7 +5,7 @@ import Suspension from "components/Layout/Suspension";
 import { isPC } from "@/utils/judgeChannel";
 import "./App.styl";
 
-const DEFAULT_TITLE = "AI-fisher's blog";
+const DEFAULT_TITLE = "Rico's blog";
 
 export default function App() {
   const [isShow, setIsShow] = useState(true);

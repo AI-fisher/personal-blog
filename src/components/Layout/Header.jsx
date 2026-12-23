@@ -7,9 +7,8 @@ export default function Header({ className = "" }) {
   return (
     <div className={`${styles.header} ${className}`}>
       <div className={styles["header-title"]}>
-        <span>AI</span>
-        <span>fisher</span>
-        <span>s blog</span>
+        <span>Rico</span>
+        <span>&apos;s blog</span>
       </div>
       <div className={styles["header-content"]}>
         <div className={styles.link}>
