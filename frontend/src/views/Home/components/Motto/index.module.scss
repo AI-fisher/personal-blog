@@ -1,3 +1,40 @@
 .motto {
-  font-size: 34px;
+  flex: none;
+  color: light-dark(#293f3b, #e4ede7);
+  font: 600 clamp(16px, 5vw, 36px) / 1.4 "LXGW WenKai", cursive;
+  text-align: center;
+  white-space: pre;
+
+  &::after {
+    content: "";
+    display: inline-block;
+    width: .38em;
+    height: .085em;
+    margin-left: .09em;
+    border-radius: 1em;
+    background: var(--primary);
+    @media (prefers-reduced-motion: no-preference) {
+      animation: blink 1.2s ease-in-out infinite;
+    }
+  }
+}
+
+.highlight {
+  position: relative;
+  color: var(--primary);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -.2em;
+    height: .16em;
+    border-top: .075em solid light-dark(#70bda8, #4db8a8);
+    border-radius: 50%;
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: .2;
+  }
 }

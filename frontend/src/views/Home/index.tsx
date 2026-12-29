@@ -144,6 +144,11 @@ export default function Home() {
     if (!contentRef.current) return;
 
     const target = window.scrollY + contentRef.current.getBoundingClientRect().top;
+    cancelAnimationFrame(frameRef.current);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.scrollTo(0, target);
+      return;
+    }
     let current = window.scrollY;
 
     const step = () => {
@@ -154,18 +159,21 @@ export default function Home() {
       }
     };
 
-    cancelAnimationFrame(frameRef.current);
     frameRef.current = requestAnimationFrame(step);
   };
 
   return (
     <div className={styles.home}>
       <div className={styles["home-title"]}>
-        <div className={styles["scroll-item"]} onClick={scrollToContent}>
-          <span />
-          <span>scroll</span>
-        </div>
         <Motto />
+        <div className={styles.illustration} role="img" aria-label="戴着耳机的纯白博美正在电脑前写代码" />
+        <button type="button" className={styles["scroll-item"]} onClick={scrollToContent} aria-label="向下滚动到技术卡片">
+          <svg viewBox="0 0 24 40" aria-hidden="true">
+            <rect x="3" y="1" width="18" height="27" rx="9" />
+            <path className={styles.wheel} d="M12 8v4" />
+            <path d="m6 33 4 3q2 1.5 4 0l4-3" />
+          </svg>
+        </button>
       </div>
       <div ref={contentRef} className={styles["home-content"]}>
         <div className={styles["card-list"]}>

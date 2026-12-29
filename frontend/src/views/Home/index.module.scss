@@ -1,47 +1,18 @@
 .home {
   &-title {
-    --landscape: url("@/assets/images/home_bg.jpg");
-    --night: url("@/assets/images/home_bg_night.jpg");
-    --shade: light-dark(transparent, rgba(4, 23, 34, .28));
+    box-sizing: border-box;
     height: 100vh;
+    min-height: 420px;
+    padding: 104px 20px 84px;
     color: var(--heading);
-    background:
-      linear-gradient(transparent 20%, var(--shade) 50%, var(--shade) 100%),
-      var(--landscape) no-repeat center 58% / cover;
+    background: radial-gradient(ellipse at center, light-dark(#fff, #1b2926) 28%, var(--page) 75%);
+    isolation: isolate;
     position: relative;
     display: flex;
+    flex-direction: column;
+    gap: clamp(12px, 3vh, 32px);
     justify-content: center;
     align-items: center;
-
-    :global(html[data-theme="dark"]) & {
-      --landscape: var(--night);
-    }
-    @media (prefers-color-scheme: dark) {
-      :global(html:not([data-theme])) & {
-        --landscape: var(--night);
-      }
-    }
-
-    .scroll-item {
-      cursor: pointer;
-      position: absolute;
-      bottom: 20px;
-      left: 49%;
-      box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      animation: shake 1.2s linear infinite alternate;
-      span:nth-child(1) {
-        width: 18px;
-        height: 18px;
-        border-left: 1px solid currentColor;
-        border-bottom: 1px solid currentColor;
-        transform: rotate(-45deg);
-        margin-bottom: 10px;
-      }
-    }
   }
   &-content {
     min-height: 100vh;
@@ -52,6 +23,29 @@
       display: flex;
       justify-content: space-around;
       flex-wrap: wrap;
+    }
+  }
+}
+
+// 日景的白底和夜景的黑底分别融入当前主题，保留插画里的光晕。
+@mixin night-illustration {
+  background-image: url("@/assets/images/home_bg_night.jpg");
+  mix-blend-mode: screen;
+}
+
+.illustration {
+  width: min(100%, 760px);
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  background: url("@/assets/images/home_bg.jpg") no-repeat center / contain;
+  mix-blend-mode: multiply;
+
+  :global(html[data-theme="dark"]) & {
+    @include night-illustration;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(html:not([data-theme])) & {
+      @include night-illustration;
     }
   }
 }
@@ -212,15 +206,48 @@
   color: #4ade80;
 }
 
-// 滚动提示上下晃动并渐隐渐现
-@keyframes shake {
-  0% {
-    transform: translate3d(0, 0, 0);
-    opacity: 1;
+.scroll-item {
+  position: absolute;
+  bottom: 16px;
+  width: 48px;
+  height: 52px;
+  border: 0;
+  border-radius: 16px;
+  cursor: pointer;
+  background: none;
+  color: var(--primary);
+  svg {
+    display: block;
+    margin: auto;
+    width: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 1.6;
   }
-  100% {
-    transform: translate3d(0, 20px, 0);
-    opacity: .2;
+  &:hover {
+    background: var(--tint);
+  }
+  &:focus-visible {
+    outline: 2px solid currentColor;
+  }
+}
+
+.wheel {
+  stroke-width: 2.6;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: scroll-wheel 2s ease-in-out infinite;
+  }
+}
+
+@keyframes scroll-wheel {
+  0%, 20% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  65% {
+    opacity: .35;
+    transform: translateY(7px);
   }
 }
 
