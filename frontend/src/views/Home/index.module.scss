@@ -1,12 +1,27 @@
 .home {
-  height: 100%;
   &-title {
+    --landscape: url("@/assets/images/home_bg.jpg");
+    --night: url("@/assets/images/home_bg_night.jpg");
+    --shade: light-dark(transparent, rgba(4, 23, 34, .28));
     height: 100vh;
-    background: url("@/assets/images/home_bg.jpg") no-repeat center top/100% 100%;
+    color: var(--heading);
+    background:
+      linear-gradient(transparent 20%, var(--shade) 50%, var(--shade) 100%),
+      var(--landscape) no-repeat center 58% / cover;
     position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
+
+    :global(html[data-theme="dark"]) & {
+      --landscape: var(--night);
+    }
+    @media (prefers-color-scheme: dark) {
+      :global(html:not([data-theme])) & {
+        --landscape: var(--night);
+      }
+    }
+
     .scroll-item {
       cursor: pointer;
       position: absolute;
@@ -17,20 +32,19 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      color: #fff;
       animation: shake 1.2s linear infinite alternate;
       span:nth-child(1) {
         width: 18px;
         height: 18px;
-        border-left: 1px solid #fafafa;
-        border-bottom: 1px solid #fafafa;
+        border-left: 1px solid currentColor;
+        border-bottom: 1px solid currentColor;
         transform: rotate(-45deg);
         margin-bottom: 10px;
       }
     }
   }
   &-content {
-    height: 100vh;
+    min-height: 100vh;
     padding-bottom: 200px;
     .card-list {
       margin: 0 auto;

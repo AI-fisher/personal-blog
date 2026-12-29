@@ -1,0 +1,45 @@
+.switch {
+  display: grid;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  cursor: pointer;
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  &::before {
+    content: "";
+    grid-area: 1 / 1;
+    height: 16px;
+    border-radius: 8px;
+    background: light-dark(#e2e0d6, #4db8a8);
+  }
+}
+
+.thumb {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #fff;
+  background: #151613;
+  box-shadow: 0 1px 4px #0003;
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+  [aria-checked="true"] & {
+    color: #151613;
+    background: #fff;
+    transform: translateX(16px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform .3s, background-color .3s, color .3s;
+  }
+}

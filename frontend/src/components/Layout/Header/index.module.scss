@@ -28,6 +28,7 @@ $text-light: #fff;
 
 .brand {
   position: relative;
+  margin-right: 52px;
   cursor: pointer;
   letter-spacing: 2px;
   color: $text-light;
@@ -62,7 +63,8 @@ $text-light: #fff;
 
 .nav {
   display: flex;
-  gap: 32px;
+  gap: clamp(4px, 10vw - 68px, 32px);
+  white-space: nowrap;
   a, span {
     padding: 12px 8px;
     font-size: 16px;
@@ -80,11 +82,33 @@ $text-light: #fff;
   }
 }
 
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
 .search {
   width: 24px;
   height: 24px;
+  padding-right: 20px;
+  border-right: 1px solid #ffffff59;
   fill: none;
   stroke: $text-light;
   stroke-width: 2.5;
   stroke-linecap: round;
+}
+
+@media (max-width: 660px) {
+  .inner {
+    flex-wrap: wrap;
+  }
+  .nav {
+    order: 1;
+    width: 100%;
+    justify-content: space-between;
+    a, span {
+      padding: 4px;
+    }
+  }
 }

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Outlet, useMatches } from "react-router-dom";
 import Header from "components/Layout/Header";
 import Suspension from "components/Layout/Suspension";
+import ThemeSwitch from "components/Layout/ThemeSwitch";
 import { isPC } from "@/utils/judgeChannel";
 import type { RouteHandle } from "./index.d";
 import styles from "./index.module.scss";
@@ -28,7 +29,12 @@ export default function App() {
   }, []);
 
   if (!isPC) {
-    return <div className={styles["is-mobile"]}>移动设备请跳转链接</div>;
+    return (
+      <div className={styles["is-mobile"]}>
+        移动设备请跳转链接
+        <ThemeSwitch />
+      </div>
+    );
   }
 
   return (

@@ -1,4 +1,5 @@
 import { Link, NavLink } from "react-router-dom";
+import ThemeSwitch from "../ThemeSwitch";
 import type { HeaderProps, LinkItem } from "./index.d";
 import styles from "./index.module.scss";
 
@@ -30,10 +31,13 @@ export default function Header({ className = "" }: HeaderProps) {
             )
           )}
         </nav>
-        <svg className={styles.search} viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" />
-          <path d="m20 20-4-4" />
-        </svg>
+        <div className={styles.actions}>
+          <svg className={styles.search} viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-4-4" />
+          </svg>
+          <ThemeSwitch />
+        </div>
       </div>
     </header>
   );

@@ -1,10 +1,3 @@
-$primary: #2e7a6e;
-$body: #f2f1ea;
-$surface: #f8f7f2;
-$border: #e2e0d6;
-$text: #57615a;
-$text-dark: #151613;
-$text-light: #868f88;
 $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
 .page {
@@ -14,14 +7,12 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-family: "LXGW WenKai", serif;
   font-size: 16px;
   line-height: 26px;
-  color: $text;
-  background-color: $body;
   h1 {
     margin-bottom: 16px;
     font-size: 39.8px;
     font-weight: 400;
     line-height: 50px;
-    color: $text-dark;
+    color: var(--heading);
   }
   button {
     font-family: inherit;
@@ -46,7 +37,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 12.5px;
   line-height: 20px;
   letter-spacing: 1px;
-  color: $primary;
+  color: var(--primary);
   a {
     color: inherit;
     text-decoration: none;
@@ -58,12 +49,12 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   gap: 20px;
   margin-bottom: 32px;
   font-size: 14.4px;
-  color: $text-light;
+  color: var(--muted);
   a {
     color: inherit;
     text-decoration: none;
     &:hover {
-      color: $primary;
+      color: var(--primary);
     }
   }
 }
@@ -74,7 +65,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   overflow-wrap: break-word;
   h2, h3, h4, h5, h6 {
     font-weight: 400;
-    color: $text-dark;
+    color: var(--heading);
     scroll-margin-top: 100px;
   }
   h2 {
@@ -96,16 +87,16 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     margin-bottom: 22.5px;
   }
   a {
-    color: $primary;
+    color: var(--primary);
     text-underline-offset: 4px;
   }
   strong {
-    color: $text-dark;
+    color: var(--heading);
   }
   hr {
     margin: 48px 0;
     border: 0;
-    border-top: 1px solid $border;
+    border-top: 1px solid var(--border);
   }
   ul, ol {
     margin: 20px 0;
@@ -115,7 +106,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     margin: 9px 0;
     padding-left: 7px;
     &::marker {
-      color: $text-light;
+      color: var(--muted);
     }
     > p {
       margin-bottom: 9px;
@@ -124,11 +115,11 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   blockquote {
     margin: 32px 0;
     padding: 12px 24px;
-    border: 1px solid $primary;
+    border: 1px solid var(--primary);
     border-left-width: 10px;
     border-radius: 8px;
     font-weight: 500;
-    background-color: $surface;
+    background-color: var(--surface);
     > :last-child {
       margin-bottom: 0;
     }
@@ -137,7 +128,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-family: $mono;
     font-size: 15.75px;
     font-weight: 600;
-    color: #101828;
+    color: light-dark(#101828, var(--heading));
   }
   pre {
     margin: 24px 0;
@@ -179,12 +170,12 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
   th, td {
     padding: 10px 16px;
-    border: 1px solid $border;
+    border: 1px solid var(--border);
     text-align: left;
   }
   th {
-    color: $text-dark;
-    background-color: $surface;
+    color: var(--heading);
+    background-color: var(--surface);
   }
   input {
     margin-right: 8px;
@@ -210,13 +201,13 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 .content :global(.notice) {
   margin: 32px 0;
   padding: 16px 24px;
-  border: 1px solid $primary;
+  border: 1px solid var(--primary);
   border-radius: 8px;
-  background-color: $surface;
+  background-color: var(--surface);
 }
 
 .content :global(.notice-head) {
-  color: $primary;
+  color: var(--primary);
 }
 
 .bottom {
@@ -226,7 +217,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   gap: 24px;
   margin-top: 40px;
   padding-top: 24px;
-  border-top: 1px solid $border;
+  border-top: 1px solid var(--border);
 }
 
 .tags {
@@ -239,8 +230,8 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 13px;
     line-height: 21px;
     text-decoration: none;
-    color: $primary;
-    background-color: #d4edea;
+    color: var(--primary);
+    background-color: var(--tint);
   }
 }
 
@@ -251,14 +242,14 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   max-height: calc(100vh - 144px);
   padding: 19px;
   overflow-y: auto;
-  border: 1px solid $border;
+  border: 1px solid var(--border);
   border-radius: 16px;
-  background-color: $surface;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, .05);
+  background-color: var(--surface);
+  box-shadow: var(--shadow);
   p {
     margin-bottom: 12px;
     font-size: 15px;
-    color: $text-dark;
+    color: var(--heading);
   }
   ol {
     list-style: none;
@@ -266,7 +257,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   .sub {
     margin-left: 10px;
     padding-left: 8px;
-    border-left: 1px solid $border;
+    border-left: 1px solid var(--border);
   }
   button {
     width: 100%;
@@ -276,10 +267,10 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 13.8px;
     line-height: 20.6px;
     text-align: left;
-    color: #333;
+    color: light-dark(#333, var(--text));
     background: none;
     &:hover {
-      color: $primary;
+      color: var(--primary);
     }
   }
 }

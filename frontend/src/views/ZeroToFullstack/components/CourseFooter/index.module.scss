@@ -1,15 +1,15 @@
 .footer {
   text-align: center;
-  background-color: #f8f7f2;
+  background-color: var(--surface);
   a {
     text-decoration: none;
   }
   p {
     padding: 28px 12px;
-    border-top: 1px solid #e2e0d6;
-    color: #868f88;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
     a {
-      color: #2e7a6e;
+      color: var(--primary);
     }
   }
 }
@@ -20,9 +20,9 @@
   gap: 32px;
   padding: 40px 12px;
   a {
-    color: var(--footer-link-color, #151613);
+    color: var(--footer-link-color, var(--heading));
     &:hover {
-      color: #2e7a6e;
+      color: var(--primary);
     }
   }
 }

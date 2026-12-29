@@ -41,7 +41,7 @@ export default function Card({ item }: CardProps) {
       className={styles["card-item"]}
       style={{
         "--accent": item.accent,
-        background: `url("${item.imageUrl}") no-repeat right bottom/15% 15%`
+        backgroundImage: `url("${item.imageUrl}")`
       } as CSSProperties}
     >
       <div className={styles["card-header"]}>

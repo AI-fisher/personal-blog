@@ -8,11 +8,11 @@
   height: 450px;
   display: flex;
   flex-direction: column;
-  color: #f1f5f9;
-  box-shadow: 20px 20px 50px #2e4e3f;
+  background: var(--surface) no-repeat right bottom / 15% 15%;
+  box-shadow: var(--shadow);
   border-radius: 15px;
   overflow: hidden;
-  border-top: 1px solid rgba(255, 255, 255, .5);
+  border-top: 1px solid var(--border-strong);
   backdrop-filter: blur(5px);
   &:nth-child(3n) {
     margin-right: 0;
@@ -29,7 +29,7 @@
 .card-index {
   font-size: 12px;
   letter-spacing: 2px;
-  color: rgba(255, 255, 255, .45);
+  color: var(--muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -45,14 +45,13 @@
   font-size: 26px;
   font-weight: 500;
   letter-spacing: 1px;
-  color: #fff;
+  color: var(--heading);
   margin-bottom: 8px;
 }
 
 .card-desc {
   font-size: 13px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, .65);
   margin-bottom: 20px;
 }
 
@@ -63,7 +62,7 @@
   justify-content: center;
   padding: 14px;
   border-radius: 10px;
-  background: rgba(0, 0, 0, .28);
+  background: light-dark(#252e2b, #151a18);
   border: 1px solid rgba(255, 255, 255, .08);
   margin-bottom: 20px;
   overflow: hidden;
@@ -78,8 +77,8 @@
     font-size: 11px;
     padding: 3px 8px;
     border-radius: 4px;
-    color: rgba(255, 255, 255, .75);
-    background: rgba(255, 255, 255, .08);
-    border: 1px solid rgba(255, 255, 255, .1);
+    color: var(--text);
+    background: var(--page);
+    border: 1px solid var(--border-strong);
   }
 }
