@@ -1,0 +1,26 @@
+$primary: #2e7a6e;
+$surface: #f8f7f2;
+$text-dark: #151613;
+$text-light: #868f88;
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  a, .disabled {
+    padding: 8px 16px;
+    border-radius: 4px;
+    color: $text-dark;
+  }
+  a:hover {
+    background-color: $surface;
+  }
+  .disabled {
+    color: $text-light;
+  }
+  .current, .current:hover {
+    color: #fff;
+    background-color: $primary;
+  }
+}

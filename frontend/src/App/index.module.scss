@@ -1,0 +1,36 @@
+.is-pc {
+  height: 100%;
+}
+
+.is-mobile {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hide {
+  animation: hide 1s forwards;
+}
+
+.show {
+  animation: show 1s forwards;
+}
+
+@keyframes hide {
+  0% {
+    top: 0;
+  }
+  100% {
+    top: -84px;
+  }
+}
+
+@keyframes show {
+  0% {
+    top: -84px;
+  }
+  100% {
+    top: 0;
+  }
+}
