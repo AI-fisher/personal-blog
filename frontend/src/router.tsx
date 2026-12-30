@@ -2,6 +2,7 @@ import { createHashRouter, Navigate } from "react-router-dom";
 import App from "./App";
 import type { RouteHandle } from "./App/index.d";
 import Home from "./views/Home";
+import Feedback from "./views/Feedback";
 import Learn from "./views/Learn";
 import ZeroToFullstack from "./views/ZeroToFullstack";
 import Lesson from "./views/Lesson";
@@ -25,6 +26,11 @@ export default createHashRouter([
         element: <Lesson />,
         loader: lessonLoader,
         handle: { title: ({ lessonId }) => findLesson(lessonId)?.title, stickyHeader: true } satisfies RouteHandle
+      },
+      {
+        path: "/feedback",
+        element: <Feedback />,
+        handle: { title: "反馈", stickyHeader: true } satisfies RouteHandle
       },
       { path: "/learn", element: <Learn /> },
       // 未匹配的路径仍显示布局，内容区为空

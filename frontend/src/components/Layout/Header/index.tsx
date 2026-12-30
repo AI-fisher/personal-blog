@@ -3,13 +3,10 @@ import ThemeSwitch from "../ThemeSwitch";
 import type { HeaderProps, LinkItem } from "./index.d";
 import styles from "./index.module.scss";
 
-// 没有 path 的栏目尚未实现对应页面，仅作占位
 const linkList: LinkItem[] = [
   { title: "首页", path: "/home" },
   { title: "零到全栈", path: "/zero-to-fullstack" },
-  { title: "前端" },
-  { title: "后端" },
-  { title: "环境" }
+  { title: "反馈", path: "/feedback" }
 ];
 
 export default function Header({ className = "" }: HeaderProps) {
@@ -31,13 +28,9 @@ export default function Header({ className = "" }: HeaderProps) {
           <span className={styles.suffix}>&apos;s blog</span>
         </Link>
         <nav className={styles.nav} aria-label="主导航">
-          {linkList.map(({ title, path }) =>
-            path ? (
-              <NavLink key={title} to={path}>{title}</NavLink>
-            ) : (
-              <span key={title}>{title}</span>
-            )
-          )}
+          {linkList.map(({ title, path }) => (
+            <NavLink key={path} to={path}>{title}</NavLink>
+          ))}
         </nav>
         <div className={styles.actions}>
           <svg className={styles.search} viewBox="0 0 24 24" aria-hidden="true">

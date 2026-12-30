@@ -1,0 +1,81 @@
+.list {
+  scroll-margin-top: 108px;
+  h2, article div, nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  h2 {
+    margin-bottom: 16px;
+    font-size: 24px;
+    color: var(--heading);
+    span {
+      padding: 1px 10px;
+      border-radius: 14px;
+      font-size: 15px;
+      color: var(--primary);
+      background: var(--tint);
+    }
+    small {
+      margin-left: auto;
+      font-weight: 400;
+      font-size: 14px;
+      color: var(--text);
+    }
+  }
+  article, > p {
+    margin-bottom: 14px;
+    padding: 20px 24px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  > p {
+    padding: 36px 12px;
+    border-style: dashed;
+    text-align: center;
+  }
+  article {
+    div {
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    span {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    p {
+      color: var(--heading);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      line-height: 1.8;
+    }
+  }
+  button {
+    background: none;
+    border: 0;
+    color: var(--primary);
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  nav {
+    justify-content: center;
+    margin-top: 26px;
+    a, span:not([aria-current]) {
+      padding: 7px 12px;
+      border-radius: 8px;
+      color: var(--muted);
+    }
+    a {
+      text-decoration: none;
+      color: var(--primary);
+      background: var(--surface);
+      &:hover {
+        background: var(--tint);
+      }
+    }
+  }
+}

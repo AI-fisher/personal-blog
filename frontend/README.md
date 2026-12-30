@@ -12,6 +12,12 @@ pnpm lint      # 代码检查
 pnpm run deploy  # 构建并强制推送到 GitHub Pages
 ```
 
+## 反馈页
+
+先按 [后端说明](../backend/README.md) 启动 Django，再访问 `/#/feedback`。
+Vite 将 `/api/` 代理到 `127.0.0.1:8000`。生产环境需要为同一路径配置反向代理，
+仅发布静态页面不会启动反馈 API。
+
 ## 组件目录约定
 
 每个组件一个文件夹，以组件名命名，只被某个页面使用的组件放在该页面的 `components` 下：

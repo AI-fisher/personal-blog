@@ -4,5 +4,5 @@ export interface HeaderProps {
 
 export interface LinkItem {
   title: string;
-  path?: string;
+  path: string;
 }
