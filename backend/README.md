@@ -9,7 +9,7 @@
 ```sh
 uv sync --frozen
 uv run --frozen manage.py migrate
-DJANGO_DEBUG=1 uv run --frozen run_server.py
+uv run --frozen run_server.py
 ```
 
 另开终端在 `frontend/` 运行 `pnpm dev`，打开 `http://localhost:5173/#/feedback`。
@@ -26,12 +26,17 @@ DJANGO_DEBUG=1 uv run --frozen run_server.py
 
 ## 部署注意事项
 
-- 设置 `DJANGO_SECRET_KEY`（独立的随机密钥）和 `DJANGO_ALLOWED_HOSTS`（逗号分隔的域名或 IP，不含协议和端口）。
-  不要启用 `DJANGO_DEBUG`。使用内置的 uvicorn 启动脚本运行 ASGI 服务，不要使用 `runserver`：
+- 在 `backend/.env` 中配置生产环境变量（可参考 `backend/.env.example`）：
+
+  ```env
+  SVC_ENV=PRD
+  DJANGO_ALLOWED_HOSTS=101.34.203.178,127.0.0.1,localhost
+  DJANGO_SECRET_KEY=替换成随机密钥
+  ```
+
+  然后直接运行即可：
 
   ```sh
-  DJANGO_SECRET_KEY="替换成随机密钥" \
-  DJANGO_ALLOWED_HOSTS="your-domain-or-ip,127.0.0.1,localhost" \
   uv run --frozen run_server.py
   ```
 - HTTPS 站点需将 `/api/` 同源反代到后端，保留路径前缀和原始 `Host`。例如 Nginx 的站点配置中：
