@@ -14,6 +14,7 @@ ALLOWED_HOSTS = [
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY") or get_random_secret_key()
 
 ROOT_URLCONF = "config.urls"
+ASGI_APPLICATION = "config.asgi.application"
 WSGI_APPLICATION = "config.wsgi.application"
 INSTALLED_APPS = ["django.contrib.staticfiles", "ninja", "feedback"]
 STATIC_URL = "/static/"
